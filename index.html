@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi recorrido con la IA — presentación</title><style>*{box-sizing:border-box;margin:0;padding:0}
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b2438">
+<meta name="description" content="Presentación final de Josefina Vecchietti sobre el uso responsable de inteligencia artificial aplicada al derecho.">
+<meta property="og:title" content="Mi recorrido con la IA">
+<meta property="og:description" content="Presentación final · Posgrado IA Aplicada al Derecho · Universidad de Belgrano">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<title>Mi recorrido con la IA — Josefina Vecchietti</title><style>*{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#2b2438;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;color:#2b2438;transform-origin:0 0;background:linear-gradient(135deg,#fbf8ff,#f4eefb 50%,#e4d6fa);user-select:none;cursor:pointer}
 .slide{position:absolute;left:64px;top:20px;width:850px;height:640px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateX(-60px);transition:opacity .5s,transform .5s,visibility .5s}
@@ -70,7 +77,32 @@ table{border-collapse:separate;border-spacing:0;overflow:hidden;font-size:17px}t
 #scroller::-webkit-scrollbar{display:none}
 .slide{position:relative;left:auto;top:auto;width:1280px;height:720px;padding:20px 366px 60px 64px;scroll-snap-align:start;opacity:1;visibility:visible;transform:none;transition:none}
 .final{padding:20px 0 60px}
-</style><style>.portada .firma{margin:26px 0 0;font-size:22px;font-weight:700;color:#5b3fa0;letter-spacing:.3px}.portada .firma span{font-weight:500;color:#7d6aa8}</style></head><body><main id="stage"><div id="scroller">
+</style><style>.portada .firma{margin:26px 0 0;font-size:22px;font-weight:700;color:#5b3fa0;letter-spacing:.3px}.portada .firma span{font-weight:500;color:#7d6aa8}
+</style>
+<style>
+#ui{min-height:34px}
+#ui button:focus-visible,.ind button:focus-visible,figure img:focus-visible{outline:3px solid #f0b44d;outline-offset:3px}
+.slide:focus{outline:none}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#3a2f55;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{top:12px}
+@media (max-width:700px),(max-height:500px){
+ #ui{left:18px;bottom:10px;font-size:12px}
+ #ui button{height:26px;min-width:30px;padding:0 7px}
+ #ui #auto{font-size:0}
+ #ui #auto::before{content:"▶";font-size:12px}
+ #ui #auto.act::before{content:"Ⅱ"}
+ #bar{height:4px}
+}
+@media print{
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ #stage{position:static!important;width:auto!important;height:auto!important;transform:none!important}
+ #scroller{position:static!important;overflow:visible!important}
+ .slide{width:100%!important;height:auto!important;min-height:70vh;padding:24px!important;break-after:page}
+ #plant,#msg,#ui,#bar,#zoom{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.skip-link{transition:none}}
+</style>
+</head><body><a class="skip-link" href="#scroller">Ir a la presentación</a><main id="stage" aria-label="Presentación Mi recorrido con la IA"><div id="scroller" tabindex="0">
 <section class="slide portada" data-ch="0"><div class="in"><div class="k a">Trabajo final · Posgrado IA Aplicada al Derecho · Universidad de Belgrano</div>
 <h1 class="a" style="--d:.8">Mi recorrido<br>con la IA!</h1>
 <p class="tesis a" style="--d:3">Sin criterio, la IA no hace nada.<br><span>Con criterio, la IA se vuelve tu mejor aliada!<svg class="pajaro" viewBox="0 0 64 44" role="img" aria-label="Pájaro volando"><path d="M6 30c6-1 10 0 14-2l22-8c5-2 10-1 13 2l7 1-6 3c-1 6-7 10-14 10-9 0-14-3-20-4z" fill="#5b3fa0"/><path d="M26 25C26 14 34 6 46 3c-1 8-5 15-14 22z" fill="#8f73d6"/><path d="M55 22l8 1-8 3z" fill="#f0a35c"/><circle cx="52" cy="23" r="1.4" fill="#fff"/><path d="M6 30l-5-4 9 1z" fill="#5b3fa0"/></svg></span></p>
@@ -219,8 +251,10 @@ function grow4(){
  const P=$('plant');P.classList.add('snap');$('seed').style.opacity=1;pstate(1,0,0);void P.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>P.classList.remove('snap')));
  [[700,()=>{pstate(1,.1,0);$('seed').style.opacity=0}],[1500,()=>pstate(2,.28,0)],[2300,()=>pstate(3,.6,0)],[3100,()=>pstate(4,1,.5)],[3900,()=>pstate(5,1,1)]].forEach(([ms,fn])=>gt.push(setTimeout(fn,ms)))}
 let cur=-1,timer=null;
+S.forEach((slide,index)=>{slide.setAttribute('aria-label',`Diapositiva ${index+1} de ${N}`)});
 function go(n){n=Math.max(0,Math.min(N-1,n));$('scroller').scrollTo({top:S[n].offsetTop,behavior:'smooth'})}
 function render(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;cur=n;
+ S.forEach((slide,index)=>slide.setAttribute('aria-hidden',index===n?'false':'true'));
  S[n].classList.add('on');
  clearTimeout(tm1);gt.forEach(clearTimeout);gt=[];const cr=CH[n],c=cr===0?5:cr,t=(n-first(cr)+1)/count(cr);
  const h=cr===1?0:[0,.1,.2+.14*t,.36+.6*t,1,1,1,1][c];
